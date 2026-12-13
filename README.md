@@ -30,11 +30,10 @@ Foto → Segmentasi YOLO → Luas retak → Prioritas → GPS → Peta
 
 ## Tangkapan Layar
 
-<!-- Simpan gambar di folder docs/, lalu hapus tanda komentar pada baris di bawah.
-![Analisis foto](docs/analisis.png)
-![Peta lokasi retak](docs/peta.png)
-![Mode Bandingkan](docs/bandingkan.png)
--->
+[Analisis foto](docs/analisis(1).jpeg)(docs/analisis(2).jpeg)
+[Peta lokasi retak](docs/peta.jpeg)
+[Mode Bandingkan](docs/bandingkan(1).jpeg)(docs/bandingkan(2).jpeg)
+
 
 ## Instalasi
 
