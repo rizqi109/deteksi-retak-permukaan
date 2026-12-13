@@ -30,9 +30,16 @@ Foto → Segmentasi YOLO → Luas retak → Prioritas → GPS → Peta
 
 ## Tangkapan Layar
 
-[Analisis foto](docs/analisis(1).jpeg)(docs/analisis(2).jpeg)
-[Peta lokasi retak](docs/peta.jpeg)
-[Mode Bandingkan](docs/bandingkan(1).jpeg)(docs/bandingkan(2).jpeg)
+### Analisis foto
+![Analisis foto 1](<docs/analisis(1).jpeg>)
+![Analisis foto 2](<docs/analisis(2).jpeg>)
+
+### Peta lokasi retak
+![Peta lokasi retak](docs/peta.jpeg)
+
+### Mode Bandingkan
+![Mode Bandingkan 1](<docs/bandingkan(1).jpeg>)
+![Mode Bandingkan 2](<docs/bandingkan(2).jpeg>)
 
 
 ## Instalasi
