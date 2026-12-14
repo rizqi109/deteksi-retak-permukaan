@@ -119,6 +119,7 @@ Cara evaluasi:
 | Waktu inferensi per foto | 12,3 ms | 15,9 ms |
 | Waktu total per foto | 14,6 ms | 19,0 ms |
 | FPS | 68,7 | 52,6 |
+| Waktu per foto di CPU laptop demo ([Ryzen 5 5500u]) | 63,3 ms (15,8 FPS) | 85,3 ms (11,7 FPS) |
 | Rata-rata error luas (poin persen) | 20,29 | 0,69 |
 
 - Kemampuan menemukan retak hampir sama (selisih box mAP50 hanya 0,009).
@@ -158,6 +159,27 @@ Hasil di test set:
 - Retak tidak terdeteksi sama sekali pada 2 gambar: `1839.rf...` dan `1921.rf...` (label 1,10% dan 0,84%).
 - Salah ukur terbesar: `3306.rf...` (asli 0,79%, prediksi 4,96%), `3067.rf...` (asli 5,53%, prediksi 2,24%), `2426.rf...` (asli 1,02%, prediksi 4,21%), dan `1616.rf...` (asli 1,63%, prediksi 4,29%).
 
+Setelah memeriksa 8 kasus dengan error terbesar secara visual, penyebabnya dikelompokkan menjadi empat:
+
+1. **Mask lebih tebal dari retaknya.** Pada retak sangat tipis (`1616`), jalur retak ditemukan dengan benar, tetapi mask lebih lebar sehingga luas terhitung 4,29% dari 1,63%.
+2. **Retak hanya terdeteksi sebagian.** Retak panjang atau bercabang (`1675`, `1794`, `1804`, `1974`) hanya tertangkap pada bagian yang tajam, sedangkan bagian yang kabur atau menyatu dengan noda dan bayangan terlewat, sehingga luas kekecilan.
+3. **Tidak terdeteksi sama sekali.** `1839` berisi noda lembab dan cat mengelupas tanpa retak yang jelas, sedangkan `1921` berisi dinding bekisting dengan garis dan noda vertikal yang menyamarkan retak sangat tipis.
+4. **Label tidak lengkap.** Pada `2243`, model mendeteksi retak horizontal yang tidak dilabel, sehingga luas prediksi tampak berlebih padahal modelnya benar.
+
+Selain itu, luas dari kotak deteksi selalu jauh lebih besar dari luas asli pada retak panjang atau diagonal, yang menjadi alasan sistem memakai model segmentasi.
+
+Tiap gambar di bawah terdiri dari tiga panel: label asli (hijau), hasil segmentasi, dan hasil deteksi.
+
+![Mask lebih tebal dari retak (1616)](docs/gagal/1616.rf.c868.jpg)
+![Hanya sebagian terdeteksi (1804)](docs/gagal/1804.rf.7e39.jpg)
+![Tidak terdeteksi (1839)](docs/gagal/1839.rf.3495.jpg)
+![Label tidak lengkap (2243)](docs/gagal/2243.rf.97ce.jpg)
+
+### Contoh hasil yang baik
+
+![Contoh hasil 1](docs/contoh/3266.rf.e869.jpg)
+![Contoh hasil 2](docs/contoh/3376.rf.06fe.jpg)
+
 ## Keterbatasan
 
 - Model hanya dilatih pada Crack-seg, sehingga hasil di foto lapangan bisa lebih rendah daripada angka test.
@@ -165,6 +187,8 @@ Hasil di test set:
 - Estimasi luas bersifat perkiraan kasar dan memengaruhi ketepatan prioritas (57,1%).
 - Kecepatan diukur di GPU Tesla T4, sehingga di laptop akan berbeda.
 - Foto tanpa data GPS tidak dapat ditampilkan di peta.
+- Kecepatan juga diukur di CPU laptop demo (lihat tabel Hasil); angkanya akan berbeda di perangkat lain.
+- Sebagian error terukur berasal dari label Crack-seg yang tidak lengkap atau meragukan (misalnya `2243` dan `1839`), bukan dari kesalahan model.
 
 ## Teknologi yang Digunakan
 

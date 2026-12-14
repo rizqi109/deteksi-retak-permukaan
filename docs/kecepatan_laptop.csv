@@ -1,0 +1,3 @@
+model,device,rata2_ms,median_ms,FPS
+best_det,cpu,63.3,61.6,15.8
+best_seg,cpu,85.3,84.1,11.7
