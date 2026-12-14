@@ -1,0 +1,13 @@
+# Tema aplikasi: biru tua seperti slide presentasi, latar terang.
+# Streamlit membaca file ini dari folder tempat perintah `streamlit run` dijalankan,
+# jadi jalankan aplikasi dari folder repo: `streamlit run app.py`.
+[theme]
+base = "light"
+primaryColor = "#0F4C75"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#1E293B"
+
+[client]
+# "viewer": sembunyikan tombol Deploy dan menu pengembang di pojok kanan atas
+toolbarMode = "viewer"

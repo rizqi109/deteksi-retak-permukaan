@@ -41,7 +41,8 @@ def buat_peta(daftar_titik):
         # html.escape: nama file dari pengguna tidak boleh dianggap kode HTML
         nama = html.escape(str(titik.get("nama_file", "-")))
         luas = titik.get("luas")
-        teks_luas = f"{luas:.2f}%" if luas is not None else "-"
+        # koma desimal, sama dengan tampilan app.py, slide, dan README
+        teks_luas = f"{luas:.2f}%".replace(".", ",") if luas is not None else "-"
 
         popup = (
             f"<b>{nama}</b><br>"
@@ -63,6 +64,7 @@ def buat_peta(daftar_titik):
 
     # Lebih dari satu titik: atur zoom supaya semua titik terlihat
     if len(daftar_titik) > 1:
-        peta.fit_bounds([[t["lintang"], t["bujur"]] for t in daftar_titik])
+        # padding (piksel) supaya titik di ujung tidak terpotong tepi peta
+        peta.fit_bounds([[t["lintang"], t["bujur"]] for t in daftar_titik], padding=(40, 40))
 
     return peta

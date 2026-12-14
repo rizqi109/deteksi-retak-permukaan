@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Pin lokasi (peta) yang terbelah retak: gabungan dua inti aplikasi -->
+  <path d="M32 3C19.8 3 10 12.6 10 24.6 10 40.6 32 61 32 61s22-20.4 22-36.4C54 12.6 44.2 3 32 3z" fill="#0F4C75"/>
+  <polyline points="21,12 27,20 23.5,26 31,31.5 27.5,38.5 33,45" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="31,31.5 38.5,28 42,30.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
