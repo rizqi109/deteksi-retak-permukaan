@@ -1,7 +1,6 @@
 # Models
 
-Folder ini digunakan untuk menyimpan model YOLO
-yang telah dilatih untuk mendeteksi retak.
+Folder ini berisi model YOLO26n hasil training pada dataset Crack-seg.
 
-Model hasil training tidak langsung diunggah ke GitHub
-jika ukurannya terlalu besar.
+- `best_seg.pt`: model segmentasi (dipakai aplikasi)
+- `best_det.pt`: model deteksi (untuk mode Bandingkan)
